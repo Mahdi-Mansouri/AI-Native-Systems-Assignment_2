@@ -1,0 +1,12 @@
+Browser direct navigation failed: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:45493/
+Call log:
+  - navigating to "http://127.0.0.1:45493/", waiting until "load"
+
+Bridge test failed: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:33001/
+Call log:
+  - navigating to "http://127.0.0.1:33001/", waiting until "load"
+
+Synthetic origin bridge test failed: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://touchline.test/
+Call log:
+  - navigating to "https://touchline.test/", waiting until "load"
+

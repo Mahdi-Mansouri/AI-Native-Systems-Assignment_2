@@ -1,0 +1,48 @@
+test_401_no_retry_no_leak (test_gapgpt.GapGPTTests.test_401_no_retry_no_leak) ... ok
+test_429_bounded_retry (test_gapgpt.GapGPTTests.test_429_bounded_retry) ... ok
+test_default_configuration (test_gapgpt.GapGPTTests.test_default_configuration) ... ok
+test_list_models (test_gapgpt.GapGPTTests.test_list_models) ... ok
+test_malformed_plan_fails_closed (test_gapgpt.GapGPTTests.test_malformed_plan_fails_closed) ... ok
+test_network_failure_no_local_fallback (test_gapgpt.GapGPTTests.test_network_failure_no_local_fallback) ... ok
+test_no_redirect (test_gapgpt.GapGPTTests.test_no_redirect) ... ok
+test_preflight_no_provider_call (test_gapgpt.GapGPTTests.test_preflight_no_provider_call) ... ok
+test_real_contract_mock (test_gapgpt.GapGPTTests.test_real_contract_mock) ... ok
+test_wrong_host_never_sent (test_gapgpt.GapGPTTests.test_wrong_host_never_sent) ... ok
+test_assets_and_health (test_http.HTTPTests.test_assets_and_health) ... 127.0.0.1 - - [06/Dec/2026 17:07:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "GET /health HTTP/1.1" 200 -
+ok
+test_bad_requests (test_http.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "GET /missing HTTP/1.1" 404 -
+ok
+test_health_missing_secret (test_http.HTTPTests.test_health_missing_secret) ... 127.0.0.1 - - [06/Dec/2026 17:07:15] "GET /health HTTP/1.1" 503 -
+ok
+test_join_through_full_pipeline (test_http.HTTPTests.test_join_through_full_pipeline) ... 127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 200 -
+ok
+test_provider_failure (test_http.HTTPTests.test_provider_failure) ... 127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 200 -
+ok
+test_refusals_and_clarification (test_http.HTTPTests.test_refusals_and_clarification) ... 127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:07:15] "POST /api/ask HTTP/1.1" 200 -
+ok
+test_model_adapter_with_mock_provider (test_system.SystemTests.test_model_adapter_with_mock_provider) ... ok
+test_model_write_rejected (test_system.SystemTests.test_model_write_rejected) ... ok
+test_no_local_fallback (test_system.SystemTests.test_no_local_fallback) ... ok
+test_no_rows (test_system.SystemTests.test_no_rows) ... ok
+test_read_only_file (test_system.SystemTests.test_read_only_file) ... ok
+test_refusal_and_clarification_no_query (test_system.SystemTests.test_refusal_and_clarification_no_query) ... ok
+test_reject_non_schema_and_unsafe_functions (test_system.SystemTests.test_reject_non_schema_and_unsafe_functions) ... ok
+test_reject_writes_and_multiple_statements (test_system.SystemTests.test_reject_writes_and_multiple_statements) ... ok
+test_row_limit (test_system.SystemTests.test_row_limit) ... ok
+test_select_and_cte (test_system.SystemTests.test_select_and_cte) ... ok
+test_timeout (test_system.SystemTests.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.576s
+
+OK

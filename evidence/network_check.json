@@ -1,0 +1,6 @@
+{
+  "api.gapgpt.app": "DNS failed: [Errno -3] Temporary failure in name resolution",
+  "api.gapapi.com": "DNS failed: [Errno -3] Temporary failure in name resolution",
+  "docker_available": false,
+  "podman_available": false
+}
