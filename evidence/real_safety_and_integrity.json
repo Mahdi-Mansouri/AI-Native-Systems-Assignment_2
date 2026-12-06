@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-06T18:19:21.574780+00:00",
+  "checks": {
+    "write_protection": {
+      "pass": true,
+      "sqlite_connection_read_only": true,
+      "trace": {
+        "validation": "failed",
+        "dry_run": "not run",
+        "execution": "not run",
+        "row_count": 0,
+        "columns_used": {},
+        "query_plan": [],
+        "truncated": false,
+        "sql_reached_database": false,
+        "error": "Only SELECT or WITH … SELECT is allowed"
+      }
+    },
+    "row_limit": {
+      "pass": true,
+      "limit": 500
+    },
+    "timeout": {
+      "pass": true,
+      "elapsed_seconds": 2.0001814259994717,
+      "configured_limit_seconds": 2.0,
+      "trace": {
+        "validation": "passed",
+        "dry_run": "passed",
+        "execution": "failed",
+        "row_count": 0,
+        "columns_used": {
+          "team": [
+            "(row access)",
+            "team_id"
+          ]
+        },
+        "query_plan": [
+          "CO-ROUTINE seq",
+          "SETUP",
+          "SEARCH team",
+          "RECURSIVE STEP",
+          "SCAN seq",
+          "SCAN seq"
+        ],
+        "truncated": false,
+        "sql_reached_database": true,
+        "error": "interrupted"
+      }
+    },
+    "database_integrity": {
+      "pass": true,
+      "before_sha256": "308887c29abc3b94ba00b164844755e2d504bc2a34b7bae978adf2ad4164dcc4",
+      "after_sha256": "308887c29abc3b94ba00b164844755e2d504bc2a34b7bae978adf2ad4164dcc4",
+      "integrity_check": [
+        [
+          "ok"
+        ]
+      ]
+    }
+  }
+}

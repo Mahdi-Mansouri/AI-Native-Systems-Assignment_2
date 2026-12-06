@@ -33,6 +33,8 @@ def ask(question):
         plan=plan or model_plan(question)
     except ProviderError as exc:
         trace['provider_error']={'code':exc.code,'http_status':exc.status}
+        if exc.retry_after is not None:
+            trace['provider_error']['retry_after_seconds'] = exc.retry_after
         trace['error']='Planner unavailable or invalid response'; plan=action('ask_clarifying_question','Planner unavailable','The query planner is unavailable. Could you try again after the model connection is restored?')
     except Exception:
         trace['error']='Planner unavailable or invalid response'; plan=action('ask_clarifying_question','Planner unavailable','The query planner is unavailable. Could you try again after the model connection is restored?')

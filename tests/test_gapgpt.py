@@ -1,4 +1,5 @@
 import io,json,os,sys,unittest,urllib.error
+from collections import deque
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch,Mock
@@ -39,5 +40,23 @@ class GapGPTTests(unittest.TestCase):
         self.mock_request([urllib.error.URLError('DNS failure')]); r=service.ask('List teams'); self.assertEqual(r['trace']['provider_error']['code'],'network_unavailable'); self.assertFalse(r['trace']['sql_reached_database']); self.assertEqual(r['trace']['planner_source'],'llm')
     def test_preflight_no_provider_call(self):
         op=self.mock_request([]); r=service.ask('Delete matches'); self.assertEqual(r['trace']['planner_source'],'preflight'); op.assert_not_called()
+
+    def test_completion_budget_counts_retries_and_expires(self):
+        busy = urllib.error.HTTPError('https://api.gapgpt.app/v1/chat/completions',
+                                     429, 'busy', {'Retry-After': '0'}, io.BytesIO())
+        plan = {'action': 'answer_from_query', 'intent': 'Count teams',
+                'sql': 'SELECT COUNT(*) FROM team', 'message': ''}
+        opener = self.mock_request([busy, completion(plan)])
+        with patch.dict(os.environ, {'LLM_REQUESTS_PER_HOUR': '1'}), \
+                patch.object(model, 'completion_attempts', deque()), \
+                patch('model.time.monotonic', return_value=100) as clock:
+            with self.assertRaises(model.ProviderError) as error:
+                model.complete([])
+            self.assertEqual(error.exception.code, 'request_budget_exhausted')
+            self.assertEqual(error.exception.retry_after, 3600)
+            self.assertEqual(opener.call_count, 1)
+            clock.return_value += 3600
+            model.complete([])
+            self.assertEqual(opener.call_count, 2)
 
 if __name__=='__main__':unittest.main()

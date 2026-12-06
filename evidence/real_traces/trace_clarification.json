@@ -1,0 +1,30 @@
+{
+  "endpoint": "http://127.0.0.1:57997",
+  "generated_at": "2026-12-06T18:19:19.545110+00:00",
+  "pass": true,
+  "response": {
+    "answer": "Which metric should define best: goals, clean sheets, minutes played, or another statistic?",
+    "columns": [],
+    "rows": [],
+    "trace": {
+      "trace_id": "17c2632c0a674374b2bfb795351a518a",
+      "question": "Who is the best player?",
+      "planner": "llm",
+      "intent": "Ambiguous performance metric",
+      "action": "ask_clarifying_question",
+      "sql": null,
+      "validation": "not run",
+      "dry_run": "not run",
+      "execution": "not run",
+      "row_count": 0,
+      "columns_used": {},
+      "query_plan": [],
+      "truncated": false,
+      "sql_reached_database": false,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "preflight",
+      "duration_ms": 0.1
+    }
+  }
+}

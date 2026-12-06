@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-06T17:59:30.130351+00:00",
+  "live": true,
+  "models_check": "passed",
+  "completion_check": "passed",
+  "pass": true,
+  "configuration": {
+    "provider": "gapgpt",
+    "base_url": "https://api.gapgpt.app/v1",
+    "model": "gapgpt-deepseek-v4.1-flash"
+  },
+  "available_model_count": 113,
+  "selected_model_listed": true,
+  "response_metadata": {
+    "requested_model": "gapgpt-deepseek-v4.1-flash",
+    "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "prompt_tokens": 35,
+      "completion_tokens": 3,
+      "total_tokens": 38
+    }
+  },
+  "authenticated_verification_passed": true,
+  "unauthenticated_models_probe": {
+    "http_status": 401,
+    "url": "https://api.gapgpt.app/v1/models"
+  }
+}

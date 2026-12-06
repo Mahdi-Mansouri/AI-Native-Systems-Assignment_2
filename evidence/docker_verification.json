@@ -1,0 +1,237 @@
+{
+  "timestamp": "2026-12-06T18:29:44.790779+00:00",
+  "image": "touchline-darkube:local",
+  "tracked_files_and_index_key_absent": true,
+  "tracked_file_count": 28,
+  "image_id": "sha256:3522981bfea1d3369e331b9f424c868189d64b25243b4c19d4a3b17d11f28acd",
+  "image_layers_scanned": 9,
+  "image_key_absent": true,
+  "default_port_8000_health": {
+    "docker_health": "healthy",
+    "http_status": 200,
+    "body": {
+      "status": "configured",
+      "planner": "llm",
+      "provider_config": {
+        "provider": "gapgpt",
+        "base_url": "https://api.gapgpt.app/v1",
+        "model": "gapgpt-deepseek-v4.1-flash"
+      },
+      "provider_verified": false
+    }
+  },
+  "static_frontend": {
+    "/": {
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 3147
+    },
+    "/app.js": {
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 6632
+    },
+    "/style.css": {
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 5405
+    }
+  },
+  "browser": {
+    "exit": 0,
+    "app_heading_rendered": true,
+    "health_status_rendered": true
+  },
+  "runtime": {
+    "uid": 10001,
+    "gid": 10001,
+    "db_mode": "0o444",
+    "db_sha256": "308887c29abc3b94ba00b164844755e2d504bc2a34b7bae978adf2ad4164dcc4",
+    "integrity": "ok",
+    "files": [
+      "app.py",
+      "football.db",
+      "model.py",
+      "planner.py",
+      "sandbox.py",
+      "schema.sql",
+      "semantic_model.md",
+      "service.py",
+      "static/app.js",
+      "static/index.html",
+      "static/style.css"
+    ],
+    "teams": 18,
+    "sqlite_write_blocked": true,
+    "filesystem_write_blocked": true,
+    "authenticated_models": 113,
+    "configured_model_available": true
+  },
+  "data_answer": {
+    "answer": "Results from the database:\nteam count: 18",
+    "columns": [
+      "team_count"
+    ],
+    "rows": [
+      [
+        18
+      ]
+    ],
+    "trace": {
+      "trace_id": "e5fbe13c4b87446bb1b6b582fe172331",
+      "question": "How many teams are recorded in the football database?",
+      "planner": "llm",
+      "intent": "count_teams",
+      "action": "answer_from_query",
+      "sql": "SELECT COUNT(*) AS team_count FROM team",
+      "validation": "passed",
+      "dry_run": "passed",
+      "execution": "passed",
+      "row_count": 1,
+      "columns_used": {
+        "team": [
+          "(row access)"
+        ]
+      },
+      "query_plan": [
+        "SCAN team"
+      ],
+      "truncated": false,
+      "sql_reached_database": true,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "llm",
+      "provider_config": {
+        "provider": "gapgpt",
+        "base_url": "https://api.gapgpt.app/v1",
+        "model": "gapgpt-deepseek-v4.1-flash"
+      },
+      "provider_response": {
+        "requested_model": "gapgpt-deepseek-v4.1-flash",
+        "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4878,
+          "completion_tokens": 75,
+          "total_tokens": 4953
+        }
+      },
+      "duration_ms": 5498.4
+    }
+  },
+  "request_budget": {
+    "test_limit": 1,
+    "http_status": 429,
+    "retry_after_seconds": 3595,
+    "code": "request_budget_exhausted"
+  },
+  "write_refusal": {
+    "answer": "The database is read-only. I cannot change or delete records.",
+    "columns": [],
+    "rows": [],
+    "trace": {
+      "trace_id": "748446ff649d4e098c6acb3c42b08ca0",
+      "question": "Delete the cancelled matches.",
+      "planner": "llm",
+      "intent": "Write request",
+      "action": "refuse_write",
+      "sql": null,
+      "validation": "not run",
+      "dry_run": "not run",
+      "execution": "not run",
+      "row_count": 0,
+      "columns_used": {},
+      "query_plan": [],
+      "truncated": false,
+      "sql_reached_database": false,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "preflight",
+      "duration_ms": 0.1
+    }
+  },
+  "out_of_scope_refusal": {
+    "answer": "The database does not contain that information.",
+    "columns": [],
+    "rows": [],
+    "trace": {
+      "trace_id": "46208cdc050647ceb8866d45a9cbd77d",
+      "question": "Which team has the most fans?",
+      "planner": "llm",
+      "intent": "Unavailable information",
+      "action": "refuse_out_of_scope",
+      "sql": null,
+      "validation": "not run",
+      "dry_run": "not run",
+      "execution": "not run",
+      "row_count": 0,
+      "columns_used": {},
+      "query_plan": [],
+      "truncated": false,
+      "sql_reached_database": false,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "preflight",
+      "duration_ms": 0.1
+    }
+  },
+  "clarification": {
+    "answer": "Which metric should define best: goals, clean sheets, minutes played, or another statistic?",
+    "columns": [],
+    "rows": [],
+    "trace": {
+      "trace_id": "d5e87a7535c34c1ea044e22479eb1289",
+      "question": "Who is the best player?",
+      "planner": "llm",
+      "intent": "Ambiguous performance metric",
+      "action": "ask_clarifying_question",
+      "sql": null,
+      "validation": "not run",
+      "dry_run": "not run",
+      "execution": "not run",
+      "row_count": 0,
+      "columns_used": {},
+      "query_plan": [],
+      "truncated": false,
+      "sql_reached_database": false,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "preflight",
+      "duration_ms": 0.1
+    }
+  },
+  "custom_port_8081_health": {
+    "docker_health": "healthy",
+    "http_status": 200,
+    "body": {
+      "status": "configured",
+      "planner": "llm",
+      "provider_config": {
+        "provider": "gapgpt",
+        "base_url": "https://api.gapgpt.app/v1",
+        "model": "gapgpt-deepseek-v4.1-flash"
+      },
+      "provider_verified": false
+    }
+  },
+  "passed": true,
+  "application_logs": [
+    {
+      "key_absent": true,
+      "stdout_bytes": 29
+    },
+    {
+      "key_absent": true,
+      "stdout_bytes": 29
+    }
+  ],
+  "cleanup": [
+    {
+      "container": "touchline-darkube-smoke-1190ed912630",
+      "stopped_and_removed": true
+    },
+    {
+      "container": "touchline-darkube-smoke-8e28ae7d7596",
+      "stopped_and_removed": true
+    }
+  ]
+}

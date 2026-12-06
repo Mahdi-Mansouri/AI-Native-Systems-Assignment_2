@@ -7,9 +7,13 @@ from model import public_config,ProviderError
 ROOT=Path(__file__).resolve().parent
 SLOTS=threading.BoundedSemaphore(4)
 class Handler(BaseHTTPRequestHandler):
-    def send(self,status,data,mime):
-        self.send_response(status); self.send_header('Content-Type',mime); self.send_header('Content-Length',str(len(data))); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'"); self.end_headers(); self.wfile.write(data)
-    def json(self,status,body): self.send(status,json.dumps(body,ensure_ascii=False).encode(),'application/json; charset=utf-8')
+    def send(self,status,data,mime,*,retry_after=None):
+        self.send_response(status); self.send_header('Content-Type',mime); self.send_header('Content-Length',str(len(data))); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'")
+        if retry_after is not None:
+            self.send_header('Retry-After', str(retry_after))
+        self.end_headers(); self.wfile.write(data)
+    def json(self,status,body,*,retry_after=None):
+        self.send(status,json.dumps(body,ensure_ascii=False).encode(),'application/json; charset=utf-8',retry_after=retry_after)
     def do_GET(self):
         if self.path=='/health':
             info={'status':'ok','planner':mode()}
@@ -33,6 +37,10 @@ class Handler(BaseHTTPRequestHandler):
             if not SLOTS.acquire(blocking=False): return self.json(429,{'error':'Server is busy; try again.'})
             try: result=ask(question)
             finally: SLOTS.release()
+            provider_error = result['trace'].get('provider_error', {})
+            if provider_error.get('code') == 'request_budget_exhausted':
+                result['error'] = 'The shared model request budget is exhausted. Please try again later.'
+                return self.json(429, result, retry_after=provider_error['retry_after_seconds'])
             self.json(200,result)
         except (ValueError,AttributeError,TypeError): self.json(400,{'error':'Send a JSON object with a question of 1–2000 characters.'})
         except Exception: self.json(500,{'error':'Unexpected server error'})

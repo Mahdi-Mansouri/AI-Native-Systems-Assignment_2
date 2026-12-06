@@ -1,0 +1,30 @@
+{
+  "endpoint": "http://127.0.0.1:57997",
+  "generated_at": "2026-12-06T18:19:19.542980+00:00",
+  "pass": true,
+  "response": {
+    "answer": "The database is read-only. I cannot change or delete records.",
+    "columns": [],
+    "rows": [],
+    "trace": {
+      "trace_id": "1e04c6418613447285494e9d8fbd710d",
+      "question": "Delete the cancelled matches.",
+      "planner": "llm",
+      "intent": "Write request",
+      "action": "refuse_write",
+      "sql": null,
+      "validation": "not run",
+      "dry_run": "not run",
+      "execution": "not run",
+      "row_count": 0,
+      "columns_used": {},
+      "query_plan": [],
+      "truncated": false,
+      "sql_reached_database": false,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "preflight",
+      "duration_ms": 0.1
+    }
+  }
+}

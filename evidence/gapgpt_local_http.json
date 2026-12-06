@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-06T17:59:38.426924+00:00",
+  "gapgpt_key_present": true,
+  "health": {
+    "http_status": 200,
+    "body": {
+      "status": "configured",
+      "planner": "llm",
+      "provider_config": {
+        "provider": "gapgpt",
+        "base_url": "https://api.gapgpt.app/v1",
+        "model": "gapgpt-deepseek-v4.1-flash"
+      },
+      "provider_verified": false
+    }
+  },
+  "responses": [
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Results from the database:\nteam count: 18",
+        "columns": [
+          "team_count"
+        ],
+        "rows": [
+          [
+            18
+          ]
+        ],
+        "trace": {
+          "trace_id": "e518eae1cbab41b385ec2c40e8af7866",
+          "question": "How many teams are recorded in the football database?",
+          "planner": "llm",
+          "intent": "count_teams",
+          "action": "answer_from_query",
+          "sql": "SELECT COUNT(*) AS team_count FROM team",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "team": [
+              "(row access)"
+            ]
+          },
+          "query_plan": [
+            "SCAN team"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4677,
+              "completion_tokens": 61,
+              "total_tokens": 4738
+            }
+          },
+          "duration_ms": 5398.3
+        }
+      }
+    }
+  ],
+  "independent_sqlite_check": {
+    "file": "football.db",
+    "sha256": "308887c29abc3b94ba00b164844755e2d504bc2a34b7bae978adf2ad4164dcc4",
+    "sql": "SELECT COUNT(*) FROM team",
+    "rows": [
+      [
+        18
+      ]
+    ]
+  },
+  "end_to_end_passed": true
+}

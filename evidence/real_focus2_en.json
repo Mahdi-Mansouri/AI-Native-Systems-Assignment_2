@@ -1,0 +1,218 @@
+{
+  "endpoint": "http://127.0.0.1:47961",
+  "language": "en",
+  "require_llm": true,
+  "generated_at": "2026-12-06T18:13:14.239808+00:00",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "q09",
+      "question": "List all own goals: match, scorer, and which team benefited.",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          486079,
+          "علیرضا آرتا",
+          "Chadormalu Ardakan",
+          "Sepahan",
+          90,
+          6
+        ],
+        [
+          486090,
+          "محمد پاپی",
+          "Malavan",
+          "Persepolis",
+          20,
+          0
+        ],
+        [
+          486093,
+          "پیام نیازمند",
+          "Persepolis",
+          "Esteghlal Khuzestan",
+          64,
+          0
+        ],
+        [
+          486108,
+          "محمد نژادمهدی",
+          "Shams Azar Qazvin",
+          "Gol Gohar Sirjan",
+          42,
+          0
+        ],
+        [
+          486118,
+          "علیرضا جعفرپور",
+          "Nassaji Mazandaran",
+          "Fajr Sepasi",
+          11,
+          0
+        ],
+        [
+          486119,
+          "ابوالفضل حسینی فرد",
+          "Zob Ahan",
+          "Mes Shahr-e Babak",
+          46,
+          0
+        ],
+        [
+          486158,
+          "شاهین توکلی",
+          "Fajr Sepasi",
+          "Mes Shahr-e Babak",
+          51,
+          0
+        ],
+        [
+          486174,
+          "محمدصادق نادرپور",
+          "Mes Shahr-e Babak",
+          "Foolad",
+          36,
+          0
+        ]
+      ],
+      "response": {
+        "answer": "Results from the database:\nmatch id: 486079 • scorer: علیرضا آرتا • scorer club: Chadormalu Ardakan • credited club: Sepahan • minute: 90 • added time: 6\nmatch id: 486090 • scorer: محمد پاپی • scorer club: Malavan • credited club: Persepolis • minute: 20 • added time: 0\nmatch id: 486093 • scorer: پیام نیازمند • scorer club: Persepolis • credited club: Esteghlal Khuzestan • minute: 64 • added time: 0\nmatch id: 486108 • scorer: محمد نژادمهدی • scorer club: Shams Azar Qazvin • credited club: Gol Gohar Sirjan • minute: 42 • added time: 0\nmatch id: 486118 • scorer: علیرضا جعفرپور • scorer club: Nassaji Mazandaran • credited club: Fajr Sepasi • minute: 11 • added time: 0\nmatch id: 486119 • scorer: ابوالفضل حسینی فرد • scorer club: Zob Ahan • credited club: Mes Shahr-e Babak • minute: 46 • added time: 0\nmatch id: 486158 • scorer: شاهین توکلی • scorer club: Fajr Sepasi • credited club: Mes Shahr-e Babak • minute: 51 • added time: 0\nmatch id: 486174 • scorer: محمدصادق نادرپور • scorer club: Mes Shahr-e Babak • credited club: Foolad • minute: 36 • added time: 0",
+        "columns": [
+          "match_id",
+          "scorer",
+          "scorer_club",
+          "credited_club",
+          "minute",
+          "added_time"
+        ],
+        "rows": [
+          [
+            486079,
+            "علیرضا آرتا",
+            "Chadormalu Ardakan",
+            "Sepahan",
+            90,
+            6
+          ],
+          [
+            486090,
+            "محمد پاپی",
+            "Malavan",
+            "Persepolis",
+            20,
+            0
+          ],
+          [
+            486093,
+            "پیام نیازمند",
+            "Persepolis",
+            "Esteghlal Khuzestan",
+            64,
+            0
+          ],
+          [
+            486108,
+            "محمد نژادمهدی",
+            "Shams Azar Qazvin",
+            "Gol Gohar Sirjan",
+            42,
+            0
+          ],
+          [
+            486118,
+            "علیرضا جعفرپور",
+            "Nassaji Mazandaran",
+            "Fajr Sepasi",
+            11,
+            0
+          ],
+          [
+            486119,
+            "ابوالفضل حسینی فرد",
+            "Zob Ahan",
+            "Mes Shahr-e Babak",
+            46,
+            0
+          ],
+          [
+            486158,
+            "شاهین توکلی",
+            "Fajr Sepasi",
+            "Mes Shahr-e Babak",
+            51,
+            0
+          ],
+          [
+            486174,
+            "محمدصادق نادرپور",
+            "Mes Shahr-e Babak",
+            "Foolad",
+            36,
+            0
+          ]
+        ],
+        "trace": {
+          "trace_id": "49bb14317a094082a6d37e587d105f11",
+          "question": "List all own goals: match, scorer, and which team benefited.",
+          "planner": "llm",
+          "intent": "own_goals_list",
+          "action": "answer_from_query",
+          "sql": "SELECT g.match_id, p.name_fa AS scorer, st.name AS scorer_club, ct.name AS credited_club, g.minute, g.added_time FROM goal g LEFT JOIN player p ON p.player_id = g.player_id JOIN team st ON st.team_id = g.scorer_team_id JOIN team ct ON ct.team_id = g.team_id WHERE g.is_own_goal = 1 ORDER BY g.match_id, g.minute, g.added_time",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 8,
+          "columns_used": {
+            "goal": [
+              "added_time",
+              "is_own_goal",
+              "match_id",
+              "minute",
+              "player_id",
+              "scorer_team_id",
+              "team_id"
+            ],
+            "player": [
+              "name_fa",
+              "player_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN g USING INDEX ix_goal_match",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+            "SEARCH st USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH ct USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4882,
+              "completion_tokens": 420,
+              "total_tokens": 5302
+            }
+          },
+          "duration_ms": 22191.5
+        }
+      }
+    }
+  ],
+  "stop_reason": null
+}

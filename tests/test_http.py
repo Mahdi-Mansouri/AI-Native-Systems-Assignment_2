@@ -1,5 +1,7 @@
 """Actual local HTTP transport; only external provider response is mocked."""
 import json, os, threading, unittest, urllib.request, urllib.error
+from collections import deque
+from time import monotonic
 from unittest.mock import patch
 from http.server import ThreadingHTTPServer
 from app import Handler
@@ -43,6 +45,19 @@ class HTTPTests(unittest.TestCase):
     def test_provider_failure(self):
         with patch('model.request_json',side_effect=ProviderError('network_unavailable')):
             r=self.ask('Count teams');self.assertEqual(r['trace']['provider_error']['code'],'network_unavailable');self.assertFalse(r['trace']['sql_reached_database']);self.assertEqual(r['rows'],[])
+    def test_public_budget_preserves_free_requests(self):
+        with patch.dict(os.environ, {'LLM_REQUESTS_PER_HOUR': '1'}), \
+                patch('model.completion_attempts', deque([monotonic()])), \
+                patch('model.urllib.request.build_opener') as opener:
+            status, body, headers = self.request('/api/ask', {'question': 'Count teams'})
+            self.assertEqual(status, 429)
+            self.assertGreater(int(headers['Retry-After']), 0)
+            trace = json.loads(body)['trace']
+            self.assertEqual(trace['provider_error']['code'], 'request_budget_exhausted')
+            self.assertFalse(trace['sql_reached_database'])
+            self.assertEqual(self.request('/health')[0], 200)
+            self.assertEqual(self.ask('Delete the matches')['trace']['action'], 'refuse_write')
+            opener.assert_not_called()
     def test_bad_requests(self):
         for body in ({},{'question':''},{'question':3},[] ,{'question':'x'*2001}):self.assertEqual(self.request('/api/ask',body)[0],400)
         self.assertEqual(self.request('/missing')[0],404)

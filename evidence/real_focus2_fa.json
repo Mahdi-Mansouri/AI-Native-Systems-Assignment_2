@@ -1,0 +1,261 @@
+{
+  "endpoint": "http://127.0.0.1:47961",
+  "language": "fa",
+  "require_llm": true,
+  "generated_at": "2026-12-06T18:13:32.450882+00:00",
+  "passed": 2,
+  "total": 2,
+  "results": [
+    {
+      "id": "q05",
+      "question": "کدام تیم بیشترین کارت قرمز را گرفته؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          "Mes Shahr-e Babak",
+          4
+        ],
+        [
+          "Kheybar Khorramabad",
+          3
+        ],
+        [
+          "Malavan",
+          3
+        ],
+        [
+          "Chadormalu Ardakan",
+          2
+        ],
+        [
+          "Fajr Sepasi",
+          2
+        ],
+        [
+          "Paykan",
+          2
+        ],
+        [
+          "Sepahan",
+          2
+        ],
+        [
+          "Zob Ahan",
+          2
+        ],
+        [
+          "Aluminium Arak",
+          1
+        ],
+        [
+          "Esteghlal",
+          1
+        ],
+        [
+          "Gol Gohar Sirjan",
+          1
+        ],
+        [
+          "Nassaji Mazandaran",
+          1
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nteam: Mes Shahr-e Babak • sending off count: 4\nteam: Kheybar Khorramabad • sending off count: 3\nteam: Malavan • sending off count: 3\nteam: Chadormalu Ardakan • sending off count: 2\nteam: Fajr Sepasi • sending off count: 2\nteam: Paykan • sending off count: 2\nteam: Sepahan • sending off count: 2\nteam: Zob Ahan • sending off count: 2\nهمهٔ ردیف‌ها در جدول آمده‌اند.",
+        "columns": [
+          "team",
+          "sending_off_count"
+        ],
+        "rows": [
+          [
+            "Mes Shahr-e Babak",
+            4
+          ],
+          [
+            "Kheybar Khorramabad",
+            3
+          ],
+          [
+            "Malavan",
+            3
+          ],
+          [
+            "Chadormalu Ardakan",
+            2
+          ],
+          [
+            "Fajr Sepasi",
+            2
+          ],
+          [
+            "Paykan",
+            2
+          ],
+          [
+            "Sepahan",
+            2
+          ],
+          [
+            "Zob Ahan",
+            2
+          ],
+          [
+            "Aluminium Arak",
+            1
+          ],
+          [
+            "Esteghlal",
+            1
+          ],
+          [
+            "Gol Gohar Sirjan",
+            1
+          ],
+          [
+            "Nassaji Mazandaran",
+            1
+          ]
+        ],
+        "trace": {
+          "trace_id": "b2ad8d6b79c24ef1af598602ed6f150a",
+          "question": "کدام تیم بیشترین کارت قرمز را گرفته؟",
+          "planner": "llm",
+          "intent": "team_red_card_leaderboard",
+          "action": "answer_from_query",
+          "sql": "SELECT t.name AS team, COUNT(*) AS sending_off_count FROM card c JOIN team t ON t.team_id = c.team_id WHERE c.card_type IN ('red','second_yellow') GROUP BY t.team_id, t.name HAVING COUNT(*) >= 1 ORDER BY sending_off_count DESC, t.name ASC",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 12,
+          "columns_used": {
+            "card": [
+              "card_type",
+              "team_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN c",
+            "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4881,
+              "completion_tokens": 220,
+              "total_tokens": 5101
+            }
+          },
+          "duration_ms": 13979.2
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "question": "کدام تیم بیشتر در دقایق پایانی (بعد از دقیقه ۷۵) گل می‌زند؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          "Tractor",
+          6
+        ],
+        [
+          "Chadormalu Ardakan",
+          5
+        ],
+        [
+          "Kheybar Khorramabad",
+          5
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nteam: Tractor • goals after 75: 6\nteam: Chadormalu Ardakan • goals after 75: 5\nteam: Kheybar Khorramabad • goals after 75: 5",
+        "columns": [
+          "team",
+          "goals_after_75"
+        ],
+        "rows": [
+          [
+            "Tractor",
+            6
+          ],
+          [
+            "Chadormalu Ardakan",
+            5
+          ],
+          [
+            "Kheybar Khorramabad",
+            5
+          ]
+        ],
+        "trace": {
+          "trace_id": "6d54e3bab404432eb4c8a751a9eb4dd9",
+          "question": "کدام تیم بیشتر در دقایق پایانی (بعد از دقیقه ۷۵) گل می‌زند؟",
+          "planner": "llm",
+          "intent": "late_goals_by_team",
+          "action": "answer_from_query",
+          "sql": "SELECT t.name AS team, COUNT(*) AS goals_after_75 FROM goal g JOIN team t ON t.team_id = g.team_id WHERE g.minute > 75 GROUP BY g.team_id, t.name ORDER BY goals_after_75 DESC, t.name ASC LIMIT 3",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 3,
+          "columns_used": {
+            "goal": [
+              "minute",
+              "team_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN g",
+            "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4897,
+              "completion_tokens": 689,
+              "total_tokens": 5586
+            }
+          },
+          "duration_ms": 26416.7
+        }
+      }
+    }
+  ],
+  "stop_reason": null
+}

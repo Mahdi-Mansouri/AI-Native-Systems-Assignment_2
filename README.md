@@ -28,25 +28,22 @@ python -m compileall -q .
 
 Provider-contract tests use mocks. HTTP tests run a real local server and real SQLite queries; the external model response is mocked. See EVALUATION_REPORT.md for the precise evidence and limitations. Do not submit mock tests as the assignment's live evaluation.
 
-## Hamravesh / Darkube
+## Docker and Hamravesh Darkube
 
-Official guide: https://docs.hamravesh.com/products/darkube/getting-started
+The root Dockerfile builds on Python 3.12 and serves the frontend and API on `0.0.0.0:8000` by default. Change `PORT` and the container port mapping together. The image includes the application, static assets, schema, semantic model and a read-only SQLite snapshot. It runs as UID and GID `10001`.
 
-1. Push the contents of this folder (Dockerfile at repository root) to a Git repository, without credentials.
-2. In https://console.hamravesh.com create a Darkube app from Git, select the repository and branch, and choose Dockerfile build.
-3. Set the service/container port to 8000, bind to all interfaces, and configure the public domain/HTTPS. No external database, Redis or persistent volume is required.
-4. Configure the environment variables above, including the secret `GAPGPT_API_KEY`. The app uses `PORT=8000` by default. Use a dedicated limited-credit key. The public endpoint has a four-request concurrency cap but no per-user quota or authentication.
-5. Deploy. Confirm the public `/health` returns HTTP 200 and `status: configured`, then ask a real data question; a successful answer must show `planner_source: llm`, provider response metadata and successful SQL execution in its trace. If a failure occurs, expand Diagnostic details.
-6. Run the required evaluation from your computer against the public address. This is the actual submission evidence:
+With `GAPGPT_API_KEY` already exported, build and run a local container:
 
 ```bash
-python evaluate.py --url https://YOUR-PUBLIC-DOMAIN --language en --require-llm --output evidence/live_en.json
-python evaluate.py --url https://YOUR-PUBLIC-DOMAIN --language fa --require-llm --output evidence/live_fa.json
-python capture_traces.py --url https://YOUR-PUBLIC-DOMAIN --output-dir evidence/live
+docker build -t touchline-darkube:local .
+docker run --rm --name touchline-local --read-only \
+  -p 127.0.0.1:8000:8000 -e GAPGPT_API_KEY \
+  -e LLM_PROVIDER=gapgpt -e LLM_BASE_URL=https://api.gapgpt.app/v1 \
+  -e LLM_MODEL=gapgpt-deepseek-v4.1-flash touchline-darkube:local
 ```
 
-The evaluator exits nonzero on any failure. The two traps can pass through preflight with no SQL; every data answer requires model response metadata. The trace script exits nonzero if any trace fails and requires a successful multi-table model-generated answer. Submit the public address, actual evaluation JSON and three live traces, not local mock evidence. Review all failures rather than silently adjusting expected results.
+Darkube settings are Git source, Dockerfile `./Dockerfile`, build context `.`, service port `8000` and HTTP readiness probe `/health`. Configure the key at runtime. The default hourly budget is 120 outbound chat attempts per process and supports both language suites. See [DEPLOYMENT.md](DEPLOYMENT.md) for console and domain setup, and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for public evaluation commands.
 
 ## Safety and architecture
 
-`model.py` loads schema and semantic mapping, validates provider JSON, and sends the question through the OpenAI-compatible API with bounded retries and server-side credentials. `planner.py` contains only deterministic non-query policy checks. `sandbox.py` enforces one SELECT or WITH SELECT, actual schema through SQLite compilation, an authorizer and read-only immutable file, a 500-row cap and two-second progress deadline. `service.py` renders only returned row values. The model may still choose a semantically wrong SELECT; real evaluation is necessary. A successful health check or mock test is not a guarantee of correct LLM SQL. The Dockerfile runs as UID 10001 with the supplied SQLite file chmod 444. Container build and public deployment were not executed here.
+`model.py` loads schema and semantic mapping, validates provider JSON, and sends the question through the OpenAI-compatible API with bounded retries and server-side credentials. `planner.py` contains only deterministic non-query policy checks. `sandbox.py` enforces one SELECT or WITH SELECT, actual schema through SQLite compilation, an authorizer and read-only immutable file, a 500-row cap and two-second progress deadline. `service.py` renders only returned row values. The model may still choose a semantically wrong SELECT; real evaluation is necessary. A successful health check or mock test is not a guarantee of correct LLM SQL. The SQLite file is root-owned with mode 0444. See [EVALUATION_REPORT.md](EVALUATION_REPORT.md) for local evaluation and container checks.

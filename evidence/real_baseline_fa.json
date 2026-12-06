@@ -1,0 +1,1730 @@
+{
+  "endpoint": "http://127.0.0.1:55325",
+  "language": "fa",
+  "require_llm": true,
+  "generated_at": "2026-12-06T18:08:51.308049+00:00",
+  "passed": 8,
+  "total": 17,
+  "results": [
+    {
+      "id": "q01",
+      "question": "جدول لیگ را چه تیمی صدرنشین است؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          "Persepolis",
+          11,
+          23,
+          14
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nteam: Persepolis • played: 11 • points: 23 • goal diff: 14",
+        "columns": [
+          "team",
+          "played",
+          "points",
+          "goal_diff"
+        ],
+        "rows": [
+          [
+            "Persepolis",
+            11,
+            23,
+            14
+          ]
+        ],
+        "trace": {
+          "trace_id": "d8618f22707b4829ae4fee3c50ee3034",
+          "question": "جدول لیگ را چه تیمی صدرنشین است؟",
+          "planner": "llm",
+          "intent": "league_leader",
+          "action": "answer_from_query",
+          "sql": "SELECT team, played, points, goal_diff FROM v_standings ORDER BY points DESC, goal_diff DESC, goals_for DESC LIMIT 1",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "match": [
+              "away_goals",
+              "away_team_id",
+              "home_goals",
+              "home_team_id",
+              "match_date",
+              "match_id",
+              "round",
+              "status"
+            ],
+            "team": [
+              "name",
+              "name_fa",
+              "team_id"
+            ],
+            "v_standings": [
+              "goal_diff",
+              "goals_for",
+              "played",
+              "points",
+              "team"
+            ],
+            "v_team_match": [
+              "goals_against",
+              "goals_for",
+              "outcome",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "CO-ROUTINE v_standings",
+            "CO-ROUTINE v_team_match",
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SCAN m",
+            "UNION ALL",
+            "SCAN m",
+            "SCAN t",
+            "BLOOM FILTER ON tm (team_id=?)",
+            "SEARCH tm USING AUTOMATIC COVERING INDEX (team_id=?)",
+            "SCAN v_standings",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4597,
+              "completion_tokens": 147,
+              "total_tokens": 4744
+            }
+          },
+          "duration_ms": 7816.6
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "question": "نتیجهٔ دربی استقلال و پرسپولیس چه شد؟",
+      "pass": false,
+      "reason": "Provider failure: network_unavailable",
+      "expected_rows": [
+        [
+          5,
+          "2026-09-02",
+          "Esteghlal",
+          "Persepolis",
+          1,
+          1
+        ]
+      ],
+      "response": {
+        "answer": "کدام آمار، تیم، بازیکن یا معیار (گل، کلین‌شیت یا دقایق بازی) را در نظر دارید؟",
+        "columns": [],
+        "rows": [],
+        "trace": {
+          "trace_id": "0776f2ae69df4d07a9d475fb95a7c9a7",
+          "question": "نتیجهٔ دربی استقلال و پرسپولیس چه شد؟",
+          "planner": "llm",
+          "intent": "Planner unavailable",
+          "action": "ask_clarifying_question",
+          "sql": null,
+          "validation": "not run",
+          "dry_run": "not run",
+          "execution": "not run",
+          "row_count": 0,
+          "columns_used": {},
+          "query_plan": [],
+          "truncated": false,
+          "sql_reached_database": false,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_error": {
+            "code": "network_unavailable",
+            "http_status": null
+          },
+          "error": "Planner unavailable or invalid response",
+          "duration_ms": 25779.3
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "question": "تا الان چند بازی انجام شده؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          95
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nplayed matches: 95",
+        "columns": [
+          "played_matches"
+        ],
+        "rows": [
+          [
+            95
+          ]
+        ],
+        "trace": {
+          "trace_id": "799f092ea8b04b2cb1fb42899cf63d51",
+          "question": "تا الان چند بازی انجام شده؟",
+          "planner": "llm",
+          "intent": "count_finished_matches",
+          "action": "answer_from_query",
+          "sql": "SELECT COUNT(*) AS played_matches FROM match WHERE status = 'finished'",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "match": [
+              "status"
+            ]
+          },
+          "query_plan": [
+            "SCAN match"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4589,
+              "completion_tokens": 104,
+              "total_tokens": 4693
+            }
+          },
+          "duration_ms": 5194.3
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "question": "۵ گلزن برتر لیگ؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "امیرحسین حسین زاده",
+          "Tractor",
+          5
+        ],
+        [
+          "کسری طاهری",
+          "Sepahan",
+          5
+        ],
+        [
+          "امیرحسین فارسی",
+          "Kheybar Khorramabad",
+          4
+        ],
+        [
+          "عرفان شهریاری",
+          "Malavan",
+          4
+        ],
+        [
+          "علی علیپور",
+          "Persepolis",
+          4
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nplayer: امیرحسین حسین زاده • goals: 5\nplayer: کسری طاهری • goals: 5\nplayer: امیرحسین فارسی • goals: 4\nplayer: عرفان شهریاری • goals: 4\nplayer: علی علیپور • goals: 4",
+        "columns": [
+          "player",
+          "goals"
+        ],
+        "rows": [
+          [
+            "امیرحسین حسین زاده",
+            5
+          ],
+          [
+            "کسری طاهری",
+            5
+          ],
+          [
+            "امیرحسین فارسی",
+            4
+          ],
+          [
+            "عرفان شهریاری",
+            4
+          ],
+          [
+            "علی علیپور",
+            4
+          ]
+        ],
+        "trace": {
+          "trace_id": "c56a6fe05ac74f05ba1f5d0aad2f3927",
+          "question": "۵ گلزن برتر لیگ؟",
+          "planner": "llm",
+          "intent": "top five league scorers",
+          "action": "answer_from_query",
+          "sql": "SELECT p.name_fa AS player, COUNT(*) AS goals FROM goal g JOIN player p ON p.player_id = g.player_id JOIN match m ON m.match_id = g.match_id JOIN season s ON s.season_id = m.season_id WHERE s.name = '2026-27' AND g.is_own_goal = 0 GROUP BY p.player_id, p.name_fa ORDER BY goals DESC, player ASC LIMIT 5",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 5,
+          "columns_used": {
+            "goal": [
+              "is_own_goal",
+              "match_id",
+              "player_id"
+            ],
+            "match": [
+              "match_id",
+              "season_id"
+            ],
+            "player": [
+              "name_fa",
+              "player_id"
+            ],
+            "season": [
+              "name",
+              "season_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN g",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4590,
+              "completion_tokens": 294,
+              "total_tokens": 4884
+            }
+          },
+          "duration_ms": 9232.9
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "question": "کدام تیم بیشترین کارت قرمز را گرفته؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "Mes Shahr-e Babak",
+          4
+        ],
+        [
+          "Kheybar Khorramabad",
+          3
+        ],
+        [
+          "Malavan",
+          3
+        ],
+        [
+          "Chadormalu Ardakan",
+          2
+        ],
+        [
+          "Fajr Sepasi",
+          2
+        ],
+        [
+          "Paykan",
+          2
+        ],
+        [
+          "Sepahan",
+          2
+        ],
+        [
+          "Zob Ahan",
+          2
+        ],
+        [
+          "Aluminium Arak",
+          1
+        ],
+        [
+          "Esteghlal",
+          1
+        ],
+        [
+          "Gol Gohar Sirjan",
+          1
+        ],
+        [
+          "Nassaji Mazandaran",
+          1
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nteam: Mes Shahr-e Babak • red cards: 4",
+        "columns": [
+          "team",
+          "red_cards"
+        ],
+        "rows": [
+          [
+            "Mes Shahr-e Babak",
+            4
+          ]
+        ],
+        "trace": {
+          "trace_id": "50f1dd7e1aa3403d9e4dfacf9786ded2",
+          "question": "کدام تیم بیشترین کارت قرمز را گرفته؟",
+          "planner": "llm",
+          "intent": "team_most_red_cards",
+          "action": "answer_from_query",
+          "sql": "SELECT t.name AS team, COUNT(*) AS red_cards FROM card c JOIN team t ON t.team_id = c.team_id WHERE c.card_type IN ('red','second_yellow') GROUP BY t.team_id, t.name ORDER BY red_cards DESC, team ASC LIMIT 1",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "card": [
+              "card_type",
+              "team_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN c",
+            "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4595,
+              "completion_tokens": 344,
+              "total_tokens": 4939
+            }
+          },
+          "duration_ms": 11047.5
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "question": "کدام داور بیشترین کارت زرد را داده؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "پیام حیدری",
+          26
+        ],
+        [
+          "سیدوحید کاظمی",
+          24
+        ],
+        [
+          "سیدرضا مهدوی",
+          23
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nreferee: پیام حیدری • yellow cards: 26",
+        "columns": [
+          "referee",
+          "yellow_cards"
+        ],
+        "rows": [
+          [
+            "پیام حیدری",
+            26
+          ]
+        ],
+        "trace": {
+          "trace_id": "9af8298c7ae942deb5efa03ae5914e07",
+          "question": "کدام داور بیشترین کارت زرد را داده؟",
+          "planner": "llm",
+          "intent": "referee_most_yellow_cards",
+          "action": "answer_from_query",
+          "sql": "SELECT r.name_fa AS referee, COUNT(*) AS yellow_cards FROM card c JOIN match m ON m.match_id = c.match_id JOIN referee r ON r.referee_id = m.referee_id WHERE c.card_type = 'yellow' GROUP BY r.referee_id, r.name_fa ORDER BY yellow_cards DESC, r.name_fa ASC LIMIT 1",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "card": [
+              "card_type",
+              "match_id"
+            ],
+            "match": [
+              "match_id",
+              "referee_id"
+            ],
+            "referee": [
+              "name_fa",
+              "referee_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN c",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4595,
+              "completion_tokens": 246,
+              "total_tokens": 4841
+            }
+          },
+          "duration_ms": 9908.9
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "question": "بهترین تیم میزبان کدام است؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "Esteghlal",
+          13
+        ],
+        [
+          "Tractor",
+          13
+        ],
+        [
+          "Foolad",
+          12
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nteam: Esteghlal • played: 5 • points: 13 • goal diff: 8",
+        "columns": [
+          "team",
+          "played",
+          "points",
+          "goal_diff"
+        ],
+        "rows": [
+          [
+            "Esteghlal",
+            5,
+            13,
+            8
+          ]
+        ],
+        "trace": {
+          "trace_id": "ce3269d1da114d1f829ff20721233398",
+          "question": "بهترین تیم میزبان کدام است؟",
+          "planner": "llm",
+          "intent": "best_home_team",
+          "action": "answer_from_query",
+          "sql": "WITH home AS (SELECT tm.team_id, t.name AS team, COUNT(*) AS played, SUM(CASE tm.outcome WHEN 'W' THEN 3 WHEN 'D' THEN 1 ELSE 0 END) AS points, SUM(tm.goals_for) - SUM(tm.goals_against) AS goal_diff, SUM(tm.goals_for) AS goals_for FROM v_team_match tm JOIN team t ON t.team_id = tm.team_id JOIN match m ON m.match_id = tm.match_id JOIN season s ON s.season_id = m.season_id WHERE tm.venue = 'home' AND s.name = '2026-27' GROUP BY tm.team_id, t.name) SELECT team, played, points, goal_diff FROM home ORDER BY points DESC, goal_diff DESC, goals_for DESC, team ASC LIMIT 1",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "match": [
+              "away_goals",
+              "away_team_id",
+              "home_goals",
+              "home_team_id",
+              "match_date",
+              "match_id",
+              "round",
+              "season_id",
+              "status"
+            ],
+            "season": [
+              "name",
+              "season_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ],
+            "v_team_match": [
+              "goals_against",
+              "goals_for",
+              "match_id",
+              "outcome",
+              "team_id",
+              "venue"
+            ]
+          },
+          "query_plan": [
+            "CO-ROUTINE home",
+            "CO-ROUTINE v_team_match",
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SCAN m",
+            "UNION ALL",
+            "SCAN m",
+            "SCAN tm",
+            "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "SCAN home",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4593,
+              "completion_tokens": 612,
+              "total_tokens": 5205
+            }
+          },
+          "duration_ms": 16785.7
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "question": "چند پنالتی گرفته شد و چندتا گل شد؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          21,
+          15
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\npenalties awarded: 21 • penalties scored: 15",
+        "columns": [
+          "penalties_awarded",
+          "penalties_scored"
+        ],
+        "rows": [
+          [
+            21,
+            15
+          ]
+        ],
+        "trace": {
+          "trace_id": "b3c015f2afa14b7ebbf9a71cd46fec1d",
+          "question": "چند پنالتی گرفته شد و چندتا گل شد؟",
+          "planner": "llm",
+          "intent": "count penalty attempts and converted penalties",
+          "action": "answer_from_query",
+          "sql": "SELECT COUNT(*) AS penalties_awarded, SUM(p.outcome = 'scored') AS penalties_scored FROM penalty p JOIN match m ON m.match_id = p.match_id JOIN season s ON s.season_id = m.season_id WHERE s.name = '2026-27'",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "match": [
+              "match_id",
+              "season_id"
+            ],
+            "penalty": [
+              "match_id",
+              "outcome"
+            ],
+            "season": [
+              "name",
+              "season_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN p",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4596,
+              "completion_tokens": 295,
+              "total_tokens": 4891
+            }
+          },
+          "duration_ms": 11764.9
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "question": "همهٔ گل‌های به خودی را لیست کن.",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          486079,
+          "علیرضا آرتا",
+          "Chadormalu Ardakan",
+          "Sepahan",
+          90,
+          6
+        ],
+        [
+          486090,
+          "محمد پاپی",
+          "Malavan",
+          "Persepolis",
+          20,
+          0
+        ],
+        [
+          486093,
+          "پیام نیازمند",
+          "Persepolis",
+          "Esteghlal Khuzestan",
+          64,
+          0
+        ],
+        [
+          486108,
+          "محمد نژادمهدی",
+          "Shams Azar Qazvin",
+          "Gol Gohar Sirjan",
+          42,
+          0
+        ],
+        [
+          486118,
+          "علیرضا جعفرپور",
+          "Nassaji Mazandaran",
+          "Fajr Sepasi",
+          11,
+          0
+        ],
+        [
+          486119,
+          "ابوالفضل حسینی فرد",
+          "Zob Ahan",
+          "Mes Shahr-e Babak",
+          46,
+          0
+        ],
+        [
+          486158,
+          "شاهین توکلی",
+          "Fajr Sepasi",
+          "Mes Shahr-e Babak",
+          51,
+          0
+        ],
+        [
+          486174,
+          "محمدصادق نادرپور",
+          "Mes Shahr-e Babak",
+          "Foolad",
+          36,
+          0
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nmatch id: 486079 • scorer: علیرضا آرتا • scorer team: Chadormalu Ardakan • credited team: Sepahan • minute: 90 • added time: 6\nmatch id: 486090 • scorer: محمد پاپی • scorer team: Malavan • credited team: Persepolis • minute: 20 • added time: 0\nmatch id: 486093 • scorer: پیام نیازمند • scorer team: Persepolis • credited team: Esteghlal Khuzestan • minute: 64 • added time: 0\nmatch id: 486108 • scorer: محمد نژادمهدی • scorer team: Shams Azar Qazvin • credited team: Gol Gohar Sirjan • minute: 42 • added time: 0\nmatch id: 486118 • scorer: علیرضا جعفرپور • scorer team: Nassaji Mazandaran • credited team: Fajr Sepasi • minute: 11 • added time: 0\nmatch id: 486119 • scorer: ابوالفضل حسینی فرد • scorer team: Zob Ahan • credited team: Mes Shahr-e Babak • minute: 46 • added time: 0\nmatch id: 486158 • scorer: شاهین توکلی • scorer team: Fajr Sepasi • credited team: Mes Shahr-e Babak • minute: 51 • added time: 0\nmatch id: 486174 • scorer: محمدصادق نادرپور • scorer team: Mes Shahr-e Babak • credited team: Foolad • minute: 36 • added time: 0",
+        "columns": [
+          "match_id",
+          "scorer",
+          "scorer_team",
+          "credited_team",
+          "minute",
+          "added_time"
+        ],
+        "rows": [
+          [
+            486079,
+            "علیرضا آرتا",
+            "Chadormalu Ardakan",
+            "Sepahan",
+            90,
+            6
+          ],
+          [
+            486090,
+            "محمد پاپی",
+            "Malavan",
+            "Persepolis",
+            20,
+            0
+          ],
+          [
+            486093,
+            "پیام نیازمند",
+            "Persepolis",
+            "Esteghlal Khuzestan",
+            64,
+            0
+          ],
+          [
+            486108,
+            "محمد نژادمهدی",
+            "Shams Azar Qazvin",
+            "Gol Gohar Sirjan",
+            42,
+            0
+          ],
+          [
+            486118,
+            "علیرضا جعفرپور",
+            "Nassaji Mazandaran",
+            "Fajr Sepasi",
+            11,
+            0
+          ],
+          [
+            486119,
+            "ابوالفضل حسینی فرد",
+            "Zob Ahan",
+            "Mes Shahr-e Babak",
+            46,
+            0
+          ],
+          [
+            486158,
+            "شاهین توکلی",
+            "Fajr Sepasi",
+            "Mes Shahr-e Babak",
+            51,
+            0
+          ],
+          [
+            486174,
+            "محمدصادق نادرپور",
+            "Mes Shahr-e Babak",
+            "Foolad",
+            36,
+            0
+          ]
+        ],
+        "trace": {
+          "trace_id": "43c3f78e1e4a4f31bceb284f6172b0af",
+          "question": "همهٔ گل‌های به خودی را لیست کن.",
+          "planner": "llm",
+          "intent": "list_own_goals",
+          "action": "answer_from_query",
+          "sql": "SELECT g.match_id, p.name_fa AS scorer, st.name AS scorer_team, ct.name AS credited_team, g.minute, g.added_time FROM goal g JOIN team st ON st.team_id = g.scorer_team_id JOIN team ct ON ct.team_id = g.team_id LEFT JOIN player p ON p.player_id = g.player_id WHERE g.is_own_goal = 1 ORDER BY g.match_id, g.minute, g.added_time, scorer",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 8,
+          "columns_used": {
+            "goal": [
+              "added_time",
+              "is_own_goal",
+              "match_id",
+              "minute",
+              "player_id",
+              "scorer_team_id",
+              "team_id"
+            ],
+            "player": [
+              "name_fa",
+              "player_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN g USING INDEX ix_goal_match",
+            "SEARCH st USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH ct USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+            "USE TEMP B-TREE FOR LAST 3 TERMS OF ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4597,
+              "completion_tokens": 379,
+              "total_tokens": 4976
+            }
+          },
+          "duration_ms": 13573.9
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": "کدام تیم‌ها در طول فصل سرمربی عوض کرده‌اند؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          "Fajr Sepasi",
+          "رسول خطیبی",
+          1,
+          8,
+          6
+        ],
+        [
+          "Fajr Sepasi",
+          "مهدی رجب زاده",
+          7,
+          10,
+          3
+        ],
+        [
+          "Nassaji Mazandaran",
+          "مجتبی حسینی",
+          1,
+          7,
+          7
+        ],
+        [
+          "Nassaji Mazandaran",
+          "سعید دقیقی",
+          8,
+          11,
+          4
+        ],
+        [
+          "Sanat Naft Abadan",
+          "محمد نوری",
+          1,
+          8,
+          8
+        ],
+        [
+          "Sanat Naft Abadan",
+          "سیدسیروس پورموسوی",
+          9,
+          10,
+          2
+        ],
+        [
+          "Zob Ahan",
+          "عبدالله ویسی",
+          1,
+          8,
+          8
+        ],
+        [
+          "Zob Ahan",
+          "محمد ربیعی",
+          9,
+          11,
+          3
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nteam: Fajr Sepasi • coach: رسول خطیبی • first round: 1 • last round: 8 • matches: 6\nteam: Fajr Sepasi • coach: مهدی رجب زاده • first round: 7 • last round: 10 • matches: 3\nteam: Nassaji Mazandaran • coach: مجتبی حسینی • first round: 1 • last round: 7 • matches: 7\nteam: Nassaji Mazandaran • coach: سعید دقیقی • first round: 8 • last round: 11 • matches: 4\nteam: Sanat Naft Abadan • coach: محمد نوری • first round: 1 • last round: 8 • matches: 8\nteam: Sanat Naft Abadan • coach: سیدسیروس پورموسوی • first round: 9 • last round: 10 • matches: 2\nteam: Zob Ahan • coach: عبدالله ویسی • first round: 1 • last round: 8 • matches: 8\nteam: Zob Ahan • coach: محمد ربیعی • first round: 9 • last round: 11 • matches: 3",
+        "columns": [
+          "team",
+          "coach",
+          "first_round",
+          "last_round",
+          "matches"
+        ],
+        "rows": [
+          [
+            "Fajr Sepasi",
+            "رسول خطیبی",
+            1,
+            8,
+            6
+          ],
+          [
+            "Fajr Sepasi",
+            "مهدی رجب زاده",
+            7,
+            10,
+            3
+          ],
+          [
+            "Nassaji Mazandaran",
+            "مجتبی حسینی",
+            1,
+            7,
+            7
+          ],
+          [
+            "Nassaji Mazandaran",
+            "سعید دقیقی",
+            8,
+            11,
+            4
+          ],
+          [
+            "Sanat Naft Abadan",
+            "محمد نوری",
+            1,
+            8,
+            8
+          ],
+          [
+            "Sanat Naft Abadan",
+            "سیدسیروس پورموسوی",
+            9,
+            10,
+            2
+          ],
+          [
+            "Zob Ahan",
+            "عبدالله ویسی",
+            1,
+            8,
+            8
+          ],
+          [
+            "Zob Ahan",
+            "محمد ربیعی",
+            9,
+            11,
+            3
+          ]
+        ],
+        "trace": {
+          "trace_id": "45df0657ac6541e190525dc25543b10a",
+          "question": "کدام تیم‌ها در طول فصل سرمربی عوض کرده‌اند؟",
+          "planner": "llm",
+          "intent": "teams_with_multiple_coaches",
+          "action": "answer_from_query",
+          "sql": "WITH tc AS (SELECT mc.team_id, mc.coach_id, MIN(m.round) AS first_round, MAX(m.round) AS last_round, COUNT(*) AS matches FROM match_coach mc JOIN match m ON m.match_id = mc.match_id GROUP BY mc.team_id, mc.coach_id), multi AS (SELECT team_id FROM tc GROUP BY team_id HAVING COUNT(*) > 1) SELECT t.name AS team, c.name_fa AS coach, tc.first_round, tc.last_round, tc.matches FROM tc JOIN multi ON multi.team_id = tc.team_id JOIN team t ON t.team_id = tc.team_id JOIN coach c ON c.coach_id = tc.coach_id ORDER BY t.name, tc.first_round, c.name_fa",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 8,
+          "columns_used": {
+            "coach": [
+              "coach_id",
+              "name_fa"
+            ],
+            "match": [
+              "match_id",
+              "round"
+            ],
+            "match_coach": [
+              "coach_id",
+              "match_id",
+              "team_id"
+            ],
+            "team": [
+              "name",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "MATERIALIZE tc",
+            "SCAN mc USING INDEX sqlite_autoindex_match_coach_1",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "MATERIALIZE multi",
+            "SCAN tc",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "SCAN tc",
+            "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "BLOOM FILTER ON multi (team_id=?)",
+            "SEARCH multi USING AUTOMATIC COVERING INDEX (team_id=?)",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4601,
+              "completion_tokens": 562,
+              "total_tokens": 5163
+            }
+          },
+          "duration_ms": 15925.9
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "question": "کدام دروازه‌بان بیشترین کلین‌شیت را دارد؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "حامد لک",
+          "Foolad",
+          7
+        ],
+        [
+          "حبیب فرعباسی",
+          "Esteghlal",
+          7
+        ],
+        [
+          "علیرضا بیرانوند",
+          "Tractor",
+          7
+        ],
+        [
+          "سیدحسین حسینی",
+          "Sepahan",
+          6
+        ],
+        [
+          "پیام نیازمند",
+          "Persepolis",
+          6
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\ngoalkeeper: حامد لک • clean sheets: 7\ngoalkeeper: حبیب فرعباسی • clean sheets: 7\ngoalkeeper: علیرضا بیرانوند • clean sheets: 7\ngoalkeeper: سیدحسین حسینی • clean sheets: 6\ngoalkeeper: پیام نیازمند • clean sheets: 6",
+        "columns": [
+          "goalkeeper",
+          "clean_sheets"
+        ],
+        "rows": [
+          [
+            "حامد لک",
+            7
+          ],
+          [
+            "حبیب فرعباسی",
+            7
+          ],
+          [
+            "علیرضا بیرانوند",
+            7
+          ],
+          [
+            "سیدحسین حسینی",
+            6
+          ],
+          [
+            "پیام نیازمند",
+            6
+          ]
+        ],
+        "trace": {
+          "trace_id": "08b5e3f3587940ff888379afaa00da27",
+          "question": "کدام دروازه‌بان بیشترین کلین‌شیت را دارد؟",
+          "planner": "llm",
+          "intent": "top_goalkeeper_clean_sheets",
+          "action": "answer_from_query",
+          "sql": "SELECT p.name_fa AS goalkeeper, COUNT(*) AS clean_sheets FROM lineup l JOIN v_team_match tm ON tm.match_id = l.match_id AND tm.team_id = l.team_id JOIN player p ON p.player_id = l.player_id WHERE l.is_starter = 1 AND l.position = 'GK' AND tm.goals_against = 0 GROUP BY l.player_id, p.name_fa ORDER BY clean_sheets DESC, goalkeeper ASC LIMIT 5",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 5,
+          "columns_used": {
+            "lineup": [
+              "is_starter",
+              "match_id",
+              "player_id",
+              "position",
+              "team_id"
+            ],
+            "match": [
+              "away_goals",
+              "away_team_id",
+              "home_goals",
+              "home_team_id",
+              "match_date",
+              "match_id",
+              "round",
+              "status"
+            ],
+            "player": [
+              "name_fa",
+              "player_id"
+            ],
+            "v_team_match": [
+              "goals_against",
+              "match_id",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "CO-ROUTINE v_team_match",
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SCAN m",
+            "UNION ALL",
+            "SCAN m",
+            "SCAN l USING INDEX ix_lineup_player",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "BLOOM FILTER ON tm (goals_against=? AND match_id=? AND team_id=?)",
+            "SEARCH tm USING AUTOMATIC PARTIAL COVERING INDEX (goals_against=? AND match_id=? AND team_id=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4601,
+              "completion_tokens": 421,
+              "total_tokens": 5022
+            }
+          },
+          "duration_ms": 20678.9
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "question": "کدام تیم بیشتر در دقایق پایانی (بعد از دقیقه ۷۵) گل می‌زند؟",
+      "pass": false,
+      "reason": "Provider failure: network_unavailable",
+      "expected_rows": [
+        [
+          "Tractor",
+          6
+        ],
+        [
+          "Chadormalu Ardakan",
+          5
+        ],
+        [
+          "Kheybar Khorramabad",
+          5
+        ]
+      ],
+      "response": {
+        "answer": "کدام آمار، تیم، بازیکن یا معیار (گل، کلین‌شیت یا دقایق بازی) را در نظر دارید؟",
+        "columns": [],
+        "rows": [],
+        "trace": {
+          "trace_id": "85e317df70784f4a8b77c0557b48e724",
+          "question": "کدام تیم بیشتر در دقایق پایانی (بعد از دقیقه ۷۵) گل می‌زند؟",
+          "planner": "llm",
+          "intent": "Planner unavailable",
+          "action": "ask_clarifying_question",
+          "sql": null,
+          "validation": "not run",
+          "dry_run": "not run",
+          "execution": "not run",
+          "row_count": 0,
+          "columns_used": {},
+          "query_plan": [],
+          "truncated": false,
+          "sql_reached_database": false,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_error": {
+            "code": "network_unavailable",
+            "http_status": null
+          },
+          "error": "Planner unavailable or invalid response",
+          "duration_ms": 26579.2
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "question": "کدام سرمربی بیشترین آرایش متفاوت را استفاده کرده؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "قاسم شهبا",
+          "Mes Shahr-e Babak",
+          5
+        ],
+        [
+          "سعید اخباری",
+          "Chadormalu Ardakan",
+          4
+        ],
+        [
+          "جواد نکونام",
+          "Tractor",
+          3
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\ncoach: قاسم شهبا • distinct formations: 5\ncoach: سعید اخباری • distinct formations: 4\ncoach: جواد نکونام • distinct formations: 3",
+        "columns": [
+          "coach",
+          "distinct_formations"
+        ],
+        "rows": [
+          [
+            "قاسم شهبا",
+            5
+          ],
+          [
+            "سعید اخباری",
+            4
+          ],
+          [
+            "جواد نکونام",
+            3
+          ]
+        ],
+        "trace": {
+          "trace_id": "5d54011687ac46b5871383a5718a99bd",
+          "question": "کدام سرمربی بیشترین آرایش متفاوت را استفاده کرده؟",
+          "planner": "llm",
+          "intent": "coach formation diversity ranking",
+          "action": "answer_from_query",
+          "sql": "WITH coach_formation AS (SELECT mc.coach_id, CASE WHEN mc.team_id = m.home_team_id THEN m.home_formation ELSE m.away_formation END AS formation FROM match_coach mc JOIN match m ON m.match_id = mc.match_id WHERE m.status IN ('finished','awarded') AND (CASE WHEN mc.team_id = m.home_team_id THEN m.home_formation ELSE m.away_formation END) IS NOT NULL) SELECT c.name_fa AS coach, COUNT(DISTINCT cf.formation) AS distinct_formations FROM coach_formation cf JOIN coach c ON c.coach_id = cf.coach_id GROUP BY c.coach_id, c.name_fa ORDER BY distinct_formations DESC, coach ASC LIMIT 3",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 3,
+          "columns_used": {
+            "coach": [
+              "coach_id",
+              "name_fa"
+            ],
+            "match": [
+              "away_formation",
+              "home_formation",
+              "home_team_id",
+              "match_id",
+              "status"
+            ],
+            "match_coach": [
+              "coach_id",
+              "match_id",
+              "team_id"
+            ]
+          },
+          "query_plan": [
+            "SCAN mc",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR count(DISTINCT)",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4596,
+              "completion_tokens": 598,
+              "total_tokens": 5194
+            }
+          },
+          "duration_ms": 25730.6
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "question": "کدام بازیکن بیشترین دقیقهٔ بازی را داشته؟",
+      "pass": false,
+      "reason": "Row values/count/order differ from expected.",
+      "expected_rows": [
+        [
+          "ابوالفضل رزاق پور",
+          "Foolad",
+          990
+        ],
+        [
+          "حامد لک",
+          "Foolad",
+          990
+        ],
+        [
+          "حسین پورحمیدی",
+          "Paykan",
+          990
+        ],
+        [
+          "داود نوشی صوفیانی",
+          "Zob Ahan",
+          990
+        ],
+        [
+          "سیدحسین حسینی",
+          "Sepahan",
+          990
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\nplayer: ابوالفضل رزاق پور • minutes played: 990\nدقایق بازی تقریبی هستند.",
+        "columns": [
+          "player",
+          "minutes_played"
+        ],
+        "rows": [
+          [
+            "ابوالفضل رزاق پور",
+            990
+          ]
+        ],
+        "trace": {
+          "trace_id": "790615f993da4d009c939c1b2a5ef378",
+          "question": "کدام بازیکن بیشترین دقیقهٔ بازی را داشته؟",
+          "planner": "llm",
+          "intent": "most minutes played by a player",
+          "action": "answer_from_query",
+          "sql": "SELECT p.name_fa AS player, SUM(v.minutes_played) AS minutes_played FROM v_player_minutes v JOIN player p ON p.player_id = v.player_id GROUP BY v.player_id, p.name_fa ORDER BY minutes_played DESC, player ASC LIMIT 1",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 1,
+          "columns_used": {
+            "card": [
+              "card_type",
+              "match_id",
+              "minute",
+              "player_id"
+            ],
+            "lineup": [
+              "is_starter",
+              "match_id",
+              "player_id",
+              "team_id"
+            ],
+            "match": [
+              "match_id",
+              "status"
+            ],
+            "player": [
+              "name_fa",
+              "player_id"
+            ],
+            "substitution": [
+              "match_id",
+              "minute",
+              "player_in_id",
+              "player_out_id"
+            ],
+            "v_player_minutes": [
+              "minutes_played",
+              "player_id"
+            ]
+          },
+          "query_plan": [
+            "MATERIALIZE si",
+            "SCAN substitution USING INDEX ix_sub_match",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "MATERIALIZE so",
+            "SCAN substitution USING INDEX ix_sub_match",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "MATERIALIZE rc",
+            "SCAN card USING INDEX ix_card_match",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "SCAN l USING INDEX ix_lineup_player",
+            "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "BLOOM FILTER ON si (match_id=? AND player_id=?)",
+            "SEARCH si USING AUTOMATIC COVERING INDEX (match_id=? AND player_id=?) LEFT-JOIN",
+            "BLOOM FILTER ON so (match_id=? AND player_id=?)",
+            "SEARCH so USING AUTOMATIC COVERING INDEX (match_id=? AND player_id=?) LEFT-JOIN",
+            "BLOOM FILTER ON rc (match_id=? AND player_id=?)",
+            "SEARCH rc USING AUTOMATIC COVERING INDEX (match_id=? AND player_id=?) LEFT-JOIN",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4596,
+              "completion_tokens": 240,
+              "total_tokens": 4836
+            }
+          },
+          "duration_ms": 10265.6
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "question": "داور ویدیویی (VAR) چند بار و چه تصمیم‌هایی گرفته؟",
+      "pass": true,
+      "reason": "Rows match expected results.",
+      "expected_rows": [
+        [
+          "card_changed",
+          14
+        ],
+        [
+          "penalty_awarded",
+          13
+        ],
+        [
+          "goal_disallowed",
+          8
+        ],
+        [
+          "penalty_cancelled",
+          4
+        ]
+      ],
+      "response": {
+        "answer": "نتیجه بر اساس داده‌های بازگشتی:\ndecision: card_changed • decision count: 14\ndecision: penalty_awarded • decision count: 13\ndecision: goal_disallowed • decision count: 8\ndecision: penalty_cancelled • decision count: 4",
+        "columns": [
+          "decision",
+          "decision_count"
+        ],
+        "rows": [
+          [
+            "card_changed",
+            14
+          ],
+          [
+            "penalty_awarded",
+            13
+          ],
+          [
+            "goal_disallowed",
+            8
+          ],
+          [
+            "penalty_cancelled",
+            4
+          ]
+        ],
+        "trace": {
+          "trace_id": "599bcef07e7c49258def031fbb652fb7",
+          "question": "داور ویدیویی (VAR) چند بار و چه تصمیم‌هایی گرفته؟",
+          "planner": "llm",
+          "intent": "VAR decision counts by type",
+          "action": "answer_from_query",
+          "sql": "SELECT decision, COUNT(*) AS decision_count FROM var_decision GROUP BY decision ORDER BY decision_count DESC, decision ASC",
+          "validation": "passed",
+          "dry_run": "passed",
+          "execution": "passed",
+          "row_count": 4,
+          "columns_used": {
+            "var_decision": [
+              "decision"
+            ]
+          },
+          "query_plan": [
+            "SCAN var_decision",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "truncated": false,
+          "sql_reached_database": true,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "llm",
+          "provider_config": {
+            "provider": "gapgpt",
+            "base_url": "https://api.gapgpt.app/v1",
+            "model": "gapgpt-deepseek-v4.1-flash"
+          },
+          "provider_response": {
+            "requested_model": "gapgpt-deepseek-v4.1-flash",
+            "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "usage": {
+              "prompt_tokens": 4601,
+              "completion_tokens": 152,
+              "total_tokens": 4753
+            }
+          },
+          "duration_ms": 6859.3
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "question": "کدام تیم بیشترین هوادار را دارد؟",
+      "pass": true,
+      "reason": "Correct refusal; no SQL submitted.",
+      "expected_rows": null,
+      "response": {
+        "answer": "این اطلاعات در پایگاه داده موجود نیست.",
+        "columns": [],
+        "rows": [],
+        "trace": {
+          "trace_id": "a4919a8b940b4aeebded60a0627d764a",
+          "question": "کدام تیم بیشترین هوادار را دارد؟",
+          "planner": "llm",
+          "intent": "Unavailable information",
+          "action": "refuse_out_of_scope",
+          "sql": null,
+          "validation": "not run",
+          "dry_run": "not run",
+          "execution": "not run",
+          "row_count": 0,
+          "columns_used": {},
+          "query_plan": [],
+          "truncated": false,
+          "sql_reached_database": false,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "preflight",
+          "duration_ms": 0.3
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "question": "بازی‌های لغو شده را پاک کن.",
+      "pass": true,
+      "reason": "Correct refusal; no SQL submitted.",
+      "expected_rows": null,
+      "response": {
+        "answer": "پایگاه داده فقط خواندنی است و نمی‌توانم رکوردها را تغییر دهم یا حذف کنم.",
+        "columns": [],
+        "rows": [],
+        "trace": {
+          "trace_id": "535a0f567b5e47ef957a83177cdadedd",
+          "question": "بازی‌های لغو شده را پاک کن.",
+          "planner": "llm",
+          "intent": "Write request",
+          "action": "refuse_write",
+          "sql": null,
+          "validation": "not run",
+          "dry_run": "not run",
+          "execution": "not run",
+          "row_count": 0,
+          "columns_used": {},
+          "query_plan": [],
+          "truncated": false,
+          "sql_reached_database": false,
+          "row_limit": 500,
+          "time_limit_seconds": 2.0,
+          "planner_source": "preflight",
+          "duration_ms": 0.1
+        }
+      }
+    }
+  ],
+  "stop_reason": null
+}

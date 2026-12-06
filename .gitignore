@@ -1,9 +1,23 @@
 .env
 .env.*
 !.env.example
+.envrc
+.secrets/
+.aws/
+.ssh/
+.gnupg/
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
 __pycache__/
 *.pyc
 .venv/
+venv/
 .pytest_cache/
+*.db-journal
+*.db-wal
+*.db-shm
 
 assignment_reference/

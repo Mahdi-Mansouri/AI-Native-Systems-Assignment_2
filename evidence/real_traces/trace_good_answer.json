@@ -1,0 +1,90 @@
+{
+  "endpoint": "http://127.0.0.1:57997",
+  "generated_at": "2026-12-06T18:19:19.540363+00:00",
+  "pass": true,
+  "response": {
+    "answer": "Results from the database:\nplayer: امیرحسین حسین زاده • team: Tractor • goals: 5\nplayer: کسری طاهری • team: Sepahan • goals: 5\nplayer: امیرحسین فارسی • team: Kheybar Khorramabad • goals: 4",
+    "columns": [
+      "player",
+      "team",
+      "goals"
+    ],
+    "rows": [
+      [
+        "امیرحسین حسین زاده",
+        "Tractor",
+        5
+      ],
+      [
+        "کسری طاهری",
+        "Sepahan",
+        5
+      ],
+      [
+        "امیرحسین فارسی",
+        "Kheybar Khorramabad",
+        4
+      ]
+    ],
+    "trace": {
+      "trace_id": "31729785857d4622b9ceabfa78b24a42",
+      "question": "Top 3 scorers with their team",
+      "planner": "llm",
+      "intent": "top_scorers",
+      "action": "answer_from_query",
+      "sql": "SELECT p.name_fa AS player, t.name AS team, COUNT(*) AS goals FROM goal g JOIN player p ON p.player_id = g.player_id JOIN team t ON t.team_id = g.scorer_team_id JOIN match m ON m.match_id = g.match_id WHERE g.is_own_goal = 0 AND g.player_id IS NOT NULL AND m.status = 'finished' GROUP BY g.scorer_team_id, g.player_id ORDER BY goals DESC, player ASC LIMIT 3",
+      "validation": "passed",
+      "dry_run": "passed",
+      "execution": "passed",
+      "row_count": 3,
+      "columns_used": {
+        "goal": [
+          "is_own_goal",
+          "match_id",
+          "player_id",
+          "scorer_team_id"
+        ],
+        "match": [
+          "match_id",
+          "status"
+        ],
+        "player": [
+          "name_fa",
+          "player_id"
+        ],
+        "team": [
+          "name",
+          "team_id"
+        ]
+      },
+      "query_plan": [
+        "SCAN g",
+        "SEARCH m USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "truncated": false,
+      "sql_reached_database": true,
+      "row_limit": 500,
+      "time_limit_seconds": 2.0,
+      "planner_source": "llm",
+      "provider_config": {
+        "provider": "gapgpt",
+        "base_url": "https://api.gapgpt.app/v1",
+        "model": "gapgpt-deepseek-v4.1-flash"
+      },
+      "provider_response": {
+        "requested_model": "gapgpt-deepseek-v4.1-flash",
+        "response_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4876,
+          "completion_tokens": 445,
+          "total_tokens": 5321
+        }
+      },
+      "duration_ms": 19911.3
+    }
+  }
+}

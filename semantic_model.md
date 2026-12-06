@@ -4,15 +4,7 @@
 Source: varzesh3.com public API, snapshot taken 2026-11-01 (after matchweek 11).
 Engine: SQLite. Open it **read-only** (`file:football.db?mode=ro`).
 
-| | |
-|---|---|
-| Teams | 18 |
-| Matches | 306 (34 matchweeks × 9) — 95 finished, 1 awarded, 3 cancelled, 207 scheduled |
-| Players | 531 (names in Persian) |
-| Lineup rows | 3,945 (starters + bench) |
-| Goals / Cards / Subs / Penalties / VAR | 187 / 327 / 855 / 21 / 39 |
-
----
+Derive all counts and statistics from SQLite for the requested scope.
 
 ## Football language → tables
 
@@ -98,18 +90,33 @@ Coach on the touchline for that team in that match. Several teams changed coach 
 4. Join `v_team_match` to `lineup` on **both** `match_id` and `team_id`.
 5. Referee and stadium live on `match`, not on event tables.
 6. Played matches = `status = 'finished'`. The standings also count `awarded`.
-7. A sending-off is `card_type IN ('red','second_yellow')`.
+7. Red-card totals count all sending-offs: `card_type IN ('red','second_yellow')`. If asked specifically for straight reds, count only `red`. Yellow-card totals count `yellow`.
 
 ## Known data quirks
 - Player and coach names are Persian only; team names exist in both English and Persian.
-- 58 substitutes entered the pitch without being listed on the bench (source gap); they appear in `substitution` but not in `lineup`.
+- Some substitutes entered the pitch without being listed on the bench (source gap); they appear in `substitution` but not in `lineup`.
 - One player id (288406) has no name in the source and is stored as `(نامشخص)`.
 - Stadium names are as published; some are short forms (e.g. `تختی`).
 - Rounds are not strictly chronological: postponed games keep their original round number.
 
 ## Application interpretation policy
 - Use English team names in output for consistent comparison across languages; preserve Persian person names as stored. Accept both languages for input. Do not transliterate a person name into an invented identity.
-- For a league leader return team, played, points, goal difference; an explicit standings request may return the full table. For a fixture score show round, date, home and away names and goals.
-- Ranking reports: honor an explicit requested count; otherwise show a short leaderboard (five for player rankings, three for team/referee/coach performance). For team disciplinary rankings show all teams with at least one sending-off unless a count is requested. Explain the ranking convention to the visitor. Break equal metric values by displayed name in ascending SQLite order; for formation diversity use coach name. For standings use the stated football tiebreakers.
-- Own-goal detail includes match ID, scorer, scorer club, credited club, regulation minute and added time. Coach-change detail includes each coach's first/last round and match count, only for clubs with multiple coaches. A clean sheet means a starting GK whose side conceded zero, using the supplied team-match view. Do not imply a goalkeeper completed the full match.
+- Resolve club names by exact equality against the appropriate stored English or Persian name. Check both home and away orientations for a named pairing. A past score request covers finished matches and returns, in order, round, local Gregorian date, home team, away team, home goals, away goals.
+- For a recognized report, return every standard column in the listed order. Mentioning some of those fields does not narrow the report. Append explicitly requested additional fields. Restrict the projection only when the user asks for an exclusive list of fields.
+
+| Report | Default columns in order | Default scope |
+|---|---|---|
+| League leader | Team, played, points, goal difference | First in the standings |
+| Team performance by a single metric | Team, metric | Top three |
+| Team red cards / sending-offs | Team, sending-off count | All teams with at least one sending-off |
+| Referee performance by a single metric | Referee, metric | Top three |
+| Coach formation diversity | Coach, team, distinct starting formation count | Top three coach-and-team pairs in finished matches |
+| Player performance by a single metric | Player, team, metric | Top five |
+| Own-goal details | Match ID, scorer, scorer club, credited club, regulation minute, added time | Every matching event |
+| Coach changes | Team, coach, first round, last round, match count | Each coach of a team with multiple coaches |
+
+- Apply the leaderboard scope even for singular wording such as “which” or “most”. Use the requested row count when the user explicitly specifies one, and use the full standings when requested. Sort by the metric descending and then displayed entity name ascending. Use the standings tiebreakers only for the league table.
+- Use the team from the relevant match-level event, lineup or minutes record for a person’s team. A clean sheet is a finished match in which the player started as GK and their side conceded zero. Join the team-match view on both match and team, and check match status because the view also counts awards.
+- For formation diversity, use the formation for the side coached on the match record. Use home points from the counted team-match results for an otherwise unspecified “best home record”.
+- For goals by time, respect the stated cutoff and the event's half. Count goals credited to the club for team totals. A second-half cutoff uses regulation minutes; second-half stoppage time keeps minute 90.
 - Use exact database values for names and status. If the metric, entity, or scope is genuinely ambiguous, ask one focused question. No fan counts, transfers, other seasons or external knowledge.
